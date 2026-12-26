@@ -1,0 +1,24 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZEAL 2027 Camera Diagnostic</title>
+<style>body{color:#fff;background:#09121f;margin:0;font:1rem system-ui}video{object-fit:cover;width:100%;height:100%;position:fixed;inset:0}main{padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));position:relative}section{background:#09121fed;border-radius:.8rem;max-width:36rem;padding:1rem}button,a{align-items:center;min-height:44px;margin:.2rem;display:inline-flex}button{font:inherit}a{color:#a5e7ff}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+  <script type="module" crossorigin src="./assets/cameraTest-GqY5ITdS.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
+  <meta name="zeal-build" content="M2.6A 2026-12-26T17:43:28.477Z">
+</head>
+<body>
+<video id="feed" muted playsinline autoplay hidden aria-label="Live camera feed"></video>
+<main><section>
+<h1>Camera diagnostic</h1>
+<button id="start">Start Rear Camera</button>
+<button id="stop" disabled>Stop Camera</button>
+<button id="copy">Copy Diagnostics</button>
+<p id="status" role="status">Camera stopped.</p>
+<details open><summary>Diagnostics</summary><pre id="report"></pre></details>
+<a href="./ar-test.html">Spatial AR test</a>
+</section></main>
+</body>
+</html>
