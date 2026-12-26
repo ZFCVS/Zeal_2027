@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#09121f">
   <title>ZEAL 2027 | AR review</title>
-  <script type="module" crossorigin src="./assets/ar-6TuJyh4o.js"></script>
+  <script type="module" crossorigin src="./assets/ar-Dc757utL.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
   <link rel="modulepreload" crossorigin href="./assets/camera-BlNxExBr.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
   <link rel="stylesheet" crossorigin href="./assets/ar-BJMRMI5x.css">
-  <meta name="zeal-build" content="M2.6B.1 2026-12-26T18:20:37.726Z">
+  <meta name="zeal-build" content="M2.6B.1.1 2026-12-26T18:48:41.265Z">
 </head>
 <body>
   <video id="feed" playsinline muted autoplay hidden aria-label="Live rear-camera view"></video>
@@ -27,6 +27,14 @@
       </div>
       <details id="review">
         <summary>Review tools</summary>
+        <label for="cache-pass">Test run</label>
+        <select id="cache-pass">
+          <option value="unlabelled">Choose cold or warm</option>
+          <option value="cold">Cold cache</option>
+          <option value="warm">Warm cache</option>
+        </select>
+        <button id="copy-metrics" type="button">Copy diagnostics</button>
+        <output id="copy-status" role="status"></output>
         <pre id="metrics"></pre>
         <nav aria-label="Review and fallback">
           <a href="./camera-test.html">Camera diagnostics</a>
