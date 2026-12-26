@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050912" />
+    <title>ZEAL 2027</title>
+    <link rel="stylesheet" href="./startup.css" />
+    <script type="module" crossorigin src="./assets/cinematic-Bw3YaIBf.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
+    <link rel="modulepreload" crossorigin href="./assets/graphics-BstM3-ct.js">
+    <link rel="modulepreload" crossorigin href="./assets/audio-BRv-zm6n.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
+    <link rel="stylesheet" crossorigin href="./assets/cinematic-DjV48VoX.css">
+    <meta name="zeal-build" content="M2.5.1 2026-12-26T16:53:29.818Z">
+  </head>
+  <body>
+    <section id="startup" data-mode="loading" aria-label="Experience startup">
+      <div>
+        <h1>ZEAL 2027</h1>
+        <div id="startup-progress" aria-hidden="true"></div>
+        <p id="startup-status" role="status">Page loaded. Waiting for the browser to start the application.</p>
+        <pre id="startup-detail" hidden></pre>
+        <nav aria-label="Startup recovery">
+          <a id="startup-retry" href="./cinematic.html?interaction=1">Retry</a>
+          <a id="startup-lite" href="./lite.html">Lightweight experience</a>
+          <a href="./mobile-test.html">Mobile diagnostics</a>
+        </nav>
+        <noscript><p>JavaScript is needed to start 3D. The lightweight vehicle views are available from the link above.</p></noscript>
+      </div>
+    </section>
+    <script src="./startup-watch.js"></script>
+    <main class="experience" id="experience">
+      <div id="cinematic-stage" class="cinematic-stage" aria-hidden="true"></div>
+      <header class="identity" aria-label="ZEAL 2027">ZEAL <span>2027</span></header>
+      <div class="entry" id="entry">
+        <h1>ZEAL 2027</h1>
+        <button id="enter" type="button">Enter experience</button>
+      </div>
+      <button id="key-target" class="key-target" type="button" hidden>Tap the key</button>
+      <div class="vehicle-panel" id="vehicle-panel" hidden>
+        <h2 class="visually-hidden">Select a vehicle</h2>
+        <div class="vehicle-options">
+          <button type="button" data-choice="truck">Truck</button>
+          <button type="button" data-choice="bus">Bus</button>
+        </div>
+      </div>
+      <div id="message-panel" class="message-panel" role="alert" hidden>
+        <p id="message"></p>
+        <button id="retry" type="button" hidden>Retry</button>
+      </div>
+      <button id="replay" class="replay" type="button" hidden>Replay</button>
+      <div id="interaction-overlay" class="interaction-overlay" hidden>
+        <div class="cabin-fade" aria-hidden="true"></div>
+        <div id="door-markers" class="door-markers" aria-label="Vehicle doors"></div>
+        <div class="interaction-footer">
+          <p id="interaction-status" role="status"></p>
+          <div class="interaction-actions">
+            <button id="toggle-door" type="button" hidden>Open door</button>
+            <button id="enter-cabin" type="button" hidden>Enter cabin</button>
+            <button id="leave-cargo" type="button" hidden>Back to trailer</button>
+            <button id="interior-next" type="button" hidden>Walk to the aisle</button>
+            <button id="interior-alternate" type="button" hidden>Driver's seat</button>
+            <button id="leave-cabin" type="button" hidden>Exit vehicle</button>
+            <button id="walk-around-ar" type="button" hidden>Explore in AR</button>
+            <button id="leave-spatial" type="button" hidden>Exit AR</button>
+            <label id="steering-diagnostic" hidden>
+              Steering <input id="steering-input" type="range" min="-100" max="100" value="0">
+              <output id="steering-angle" for="steering-input">0°</output>
+            </label>
+          </div>
+        </div>
+      </div>
+      <p id="announcement" class="visually-hidden" role="status" aria-live="polite"></p>
+      <output id="review-metrics" hidden></output>
+    </main>
+  </body>
+</html>
