@@ -1,31 +1,40 @@
-# ZEAL 2027 M2.6B.1.2 phone review
+# ZEAL 2027 · M2.6B.1.4 physical review
 
-Extract the production ZIP at the GitHub Pages site root with its directory structure and .nojekyll. [Universal AR test](https://zfcvs.github.io/Zeal_2027/) is the same on both phones. Review tools provides access to the camera diagnostic, native WebXR capability comparison, virtual cinematic and studio.
+This package is a tracking proof. It stops at a stationary truck. The approved key, portal, vehicle choice, doors and interiors remain available through the separate interactive 3D fallback. AR cinematic integration requires physical approval. Driving, the finale and goals are pending.
+
+## Hosting and review
+
+After distribution approval, extract the archive into the GitHub Pages publishing directory. Keep index.html and .nojekyll at its root and preserve the assets, vehicles, lite-stills and vendor subdirectories. Serve over HTTPS with WebAssembly served as application/wasm. The build uses relative paths. Confirm the version in Review tools after deployment. Nothing has been published by this build.
+
+- [Universal launch](https://zfcvs.github.io/Zeal_2027/) and [launch QR](docs/review-m26b14/launch.png)
+- [Local diagnostics](https://zfcvs.github.io/Zeal_2027/?review=1) and [technical QR](docs/review-m26b14/diagnostics.png)
+- [Independent camera](https://zfcvs.github.io/Zeal_2027/camera-test.html) · [native WebXR comparison](https://zfcvs.github.io/Zeal_2027/ar-test.html)
+- [Interactive 3D](https://zfcvs.github.io/Zeal_2027/cinematic.html?interaction=1) · [studio](https://zfcvs.github.io/Zeal_2027/studio.html) · [mobile diagnostics](https://zfcvs.github.io/Zeal_2027/mobile-test.html) · [Lite](https://zfcvs.github.io/Zeal_2027/lite.html)
+
+The links and QR codes point to the destination. They will only serve this revision after an authorized upload.
+
+## Changes since M2.6B.1.3
+
+One onboarding screen offers optional language selection. Explicit language is saved locally and can be changed during tracking or cleared at entry. Automatic selection uses supported browser languages, then English. No location lookup. The language choice prepares future gameplay. Interface copy is English and no voice or vehicle recordings are included.
+
+Let's Begin unlocks Web Audio and requests the rear camera and fullscreen in the same gesture. Fullscreen may be declined. iPhone Safari uses the available viewport. Exit, interruption or failure releases the stream, tracking, renderer and audio. Camera frames are processed locally. No microphone, uploads, analytics or external SDK services. The host may process ordinary access metadata. Diagnostics are local and only exported on demand. Clear diagnostics ends the run and clears the report. User-saved exports and clipboard copies remain under user control.
+
+Only the self-hosted QUAR proof loads at launch after camera startup. The native route probes immersive AR and requires plane hit testing. Both providers now use a common placement lifecycle and respect the plane normal. The proof samples visible hits inside mapped outlines, rejects plane extensions and fits the model diagonal with a margin inside measured support at initial placement. Pinch can exceed that patch. A sparse hull cannot establish obstacle clearance, true metric scale, an entire room or a life-size fit. The initial heading adapts to elevation and available support. Contact patches use actual tyre bounds and the contact plane. The 480 ms appearance keeps that pivot fixed. Intrinsics default to a 70° long-edge estimate. The camera can require another scan if the video format changes.
 
 ## Tracking decision
 
-Checkpoint 931f021 failed the physical shadow review and only partially passed Samsung placement stability, appearance, walkaround and recovery. Samsung placement duration was not measured. iPhone review identified grounding, shadow and recovery problems. Both physical acceptance gates remain open.
+| Provider | Evidence and gaps |
+| --- | --- |
+| QUAR | Camera-based 6DoF with sparse horizontal planes, map-relative scale until sensor calibration, local relocalization, and local WASM processing. Approximately 770 KB raw glue and WASM. Physical anchoring, grounding, recovery, metrics and visual quality remain unapproved on both phones. |
+| Native Android WebXR | Runtime-managed projection and metric poses, plane hit tests with the hit-test feature, and optional native anchors. No downloaded SLAM SDK. Requires certified hardware and Play Services for AR. Galaxy M17e 5G was not confirmed from the supported-device list. iPhone Safari lacks the native immersive-ar route. |
+| Self-hosted 8th Wall | Separate proprietary binary permits commercial use under its terms. The MIT framework excludes SLAM. Published xr.js and xr-slam.js total about 6.57 MB raw. World tracking estimates a single horizontal ground plane from visual features. Device-specific anchor recovery and scale accuracy need comparison. No SDK was downloaded for this release. |
+| Zappar Universal AR | An additional camera-tracking candidate. Published browser compatibility is not proof of reliable floor placement or anchor recovery. Commercial licensing and deployment terms need verification before adoption. No purchase or integration was made. |
 
-The preceding synthetic test measured 4,329 ms for surface recognition and 26 ms from placement tap to render. Surface acquisition was the dominant measured delay. QUAR uses camera motion and image features to estimate pose and sparse planes. Its floor extensions rely on mapped points and can differ from the actual floor. Translation scale is assumed unless metric calibration succeeds. Incorrect camera intrinsics, floor normal or anchor drift can move the entire truck and its shadow together. A more convincing shadow cannot correct any of these faults. The physical reports alone cannot isolate one cause.
+[QUAR](https://github.com/FunwayHQ/quar_engine) · [ARCore requirements](https://developers.google.com/ar/develop/webxr/requirements) · [ARCore device list](https://developers.google.com/ar/devices) · [8th Wall floor tracking](https://8thwall.org/docs/troubleshooting/world-tracking-issues) · [8th Wall license](https://8thwall.org/docs/engine/license) · [Zappar compatibility](https://docs.zap.works/universal-ar/a-frame/getting-started/compatibility/)
 
-This release keeps the pinned, self-hosted MIT QUAR runtime as a controlled retest and leaves the provider independent of the cinematic. The app accepts repeated horizontal plane hits in a bounded range and exposes hit type and point support. Check calibration from the camera mode and visually verify wheel contact against a fixed real feature. The 70-degree long-edge fallback remains an estimate. Measured intrinsics can be supplied with the engineering query parameter ?intrinsics=width,height,fx,fy,cx,cy for capture frames with a matching aspect ratio.
+No candidate is verified against all requirements on both phones. Provider-comparative phone startup, GPU and memory figures are unavailable. Use the same floor, lighting, viewpoint and cold/warm cache procedure, and check a complete walkaround, drift at a real floor reference, scale, camera/anchor recovery, rotation, fullscreen and Exit on both phones. The reported Samsung three-second result is an observation for the previous build. Keep the AR gate open before integrating the cinematic. The camera feed stays local and this build introduces no external SDK requests.
 
-The native WebXR comparison remains available under Review tools. On supported Android devices ARCore provides device-managed projection, plane hit tests and optional native anchors. The Galaxy M17e 5G still needs confirmation on the actual phone. If QUAR fails repeatable stability, stop visual work and run a provider comparison. Test native WebXR on capable Android devices and a self-hosted markerless provider for iPhone and other Android devices. 8th Wall's proprietary SLAM binary is available for commercial use under separate terms from its MIT framework and needs device benchmarking and license review before adoption. MindAR and AR.js are image/marker alternatives if the product can require a physical target. Keep any eventual provider selection behind the same employee URL. [QUAR](https://github.com/FunwayHQ/quar_engine) · [WebXR requirements](https://developers.google.com/ar/develop/webxr/requirements) · [8th Wall license](https://8thwall.org/docs/engine/license)
 
-## Placement, gestures and lighting
+## Review evidence and acceptance
 
-The truck starts at a fixed 37-degree front three-quarter angle. The projected bounding box targets 70% viewport width while respecting framing margins. The truck can be smaller where vertical space is constrained. If the minimum composition cannot fit, the page asks the viewer to step back while retaining the tracked anchor. The composition runs once for the first fit. Physical walkaround continues to use the tracked camera.
-
-Horizontal swipe rotates the body around the surface normal. Pinch scales the whole vehicle around its tyre-contact pivot between 0.35× and 2.5× its initial size. Reset restores framing scale and angle at the same anchor. The AR gesture surface handles pointer cancellation and distinguishes a tap from swipes and pinches. Browser zoom and scrolling remain available outside that surface. Portrait and landscape retain the anchor when the camera format is unchanged. A camera format change requires rescan.
-
-Tyre depth, tracked-plane normal and the shadow receiver share the same ground pivot. The transparent single-mesh receiver combines soft individual contact shadows with overlapping tractor and trailer footprints. Swipes and pinches transform the receiver with the vehicle. Camera-image brightness gently adapts fill and shadow strength. This is an exposure cue rather than environmental light estimation or physical occlusion. The truck fades in after a confirmed visual anchor. Reduced-motion preference removes the fade.
-
-## Local validation
-
-TypeScript, Vite production build and the nested-path Chrome AR check passed. Real QUAR WASM used generated camera frames. This verified in-frame composition, swipe, pinch, tap, cancellation, reset, tracking recovery, viewport rotation and release of the camera and renderer. The final synthetic run recorded 152 ms to first video, 24 ms for WASM, 1,608 ms for surface recognition, 859 ms for truck preparation, 1,814 ms from live camera to vehicle, and 46 ms from tap to render. The frame measured 70% initial composition width and 29.5 FPS with 56 draw calls. Recognition varied between generated-frame runs. These results do not measure either physical phone.
-
-## Physical acceptance
-
-Run a cold-cache and an immediate warm-cache pass on iPhone XS Safari and Galaxy M17e 5G Chrome. Under Review tools label each pass and copy diagnostics. Measure grant-to-first-video, tracker init, surface recognition, GPU preparation, camera-to-truck and tap-to-truck. Observe initial angle and framing, all tyre contacts, trailer shadow continuity, pinch and swipe, a physical 360-degree walkaround, loss and recovery, rotation and sustained FPS. Check drift against a real stationary reference and verify that the camera indicator turns off on Exit. Both phones must pass before M2.6B.2. Cold/warm physical timings on this build are pending.
-
-The camera and tracker process frames locally in memory. The pinned tracker files are served from the site. Vehicle preparation continues alongside scanning. The approved cinematic, controls, assets and virtual fallback remain available.
+See the [test report](docs/review-m26b14/TEST-REPORT.md) for build measurements, open limitations, asset inventory and the two-phone procedure. The earlier proof is recoverable at 6b4411e. No replacement provider, new SDK, subscription or external hosting action was introduced.

@@ -3,31 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#09121f">
-  <title>ZEAL 2027 | AR review</title>
-  <script type="module" crossorigin src="./assets/ar-CJLzKg8Z.js"></script>
+  <meta name="theme-color" content="#000828">
+  <title>ZEAL 2027</title>
+  <script type="module" crossorigin src="./assets/ar-C0bUBUD8.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
+  <link rel="modulepreload" crossorigin href="./assets/bridge-D95kx55S.js">
+  <link rel="modulepreload" crossorigin href="./assets/audio-C2TQMbU-.js">
   <link rel="modulepreload" crossorigin href="./assets/camera-BlNxExBr.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
-  <link rel="stylesheet" crossorigin href="./assets/ar-BrjrIw0I.css">
-  <meta name="zeal-build" content="M2.6B.1.2 2026-12-26T19:16:15.995Z">
+  <link rel="stylesheet" crossorigin href="./assets/ar-CKAJ-cP9.css">
+  <meta name="zeal-build" content="M2.6B.1.4 2026-12-26T21:19:05.267Z">
 </head>
 <body>
+  <div id="ar-display">
   <video id="feed" playsinline muted autoplay hidden aria-label="Live rear-camera view"></video>
   <div id="placement-gestures" aria-hidden="true" hidden></div>
   <main>
     <section aria-labelledby="title">
-      <h1 id="title">ZEAL 2027</h1>
-      <p id="status" role="status">Start the AR truck placement test.</p>
+      <div id="welcome">
+        <div class="intro">
+          <div class="edition">ZEAL <span>2027</span></div>
+          <h1 id="title">Get ready for an immersive experience.</h1>
+        </div>
+        <div class="instructions">
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 14q0-2 4-2v9q-4 0-4-2zM21 14q0-2-4-2v9q4 0 4-2z"/></svg>
+            <p><strong>Connect your headphones</strong>Enjoy immersive audio and realistic vehicle sounds.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+            <p><strong>Allow camera access</strong>Bring the experience into your real surroundings.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg>
+            <p><strong>Your privacy matters</strong>Camera footage and personal gameplay data stay on your device. We do not record or upload them.</p>
+          </div>
+        </div>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="preferences">
+        <label for="language">Preferred gameplay language <span>— optional</span></label>
+        <select id="language">
+          <option value="auto">Automatically select based on my region</option>
+          <option value="ta" lang="ta">தமிழ் — Tamil</option>
+          <option value="hi" lang="hi">हिन्दी — Hindi</option>
+          <option value="ml" lang="ml">മലയാളം — Malayalam</option>
+          <option value="kn" lang="kn">ಕನ್ನಡ — Kannada</option>
+          <option value="te" lang="te">తెలుగు — Telugu</option>
+          <option value="en">English</option>
+        </select>
+        <small id="language-help"></small>
+      </div>
       <div class="actions">
-        <button id="start">Start AR Experience</button>
+        <button id="start">Let's Begin</button>
+        <button id="change-language" aria-controls="preferences" aria-expanded="false" hidden>Language</button>
         <button id="place" hidden>Place truck</button>
         <button id="reset-placement" hidden>Reset size and angle</button>
         <button id="rescan" hidden>Scan again</button>
         <button id="motion" hidden>Enable motion assist</button>
         <button id="stop" hidden>Exit AR</button>
       </div>
-      <details id="review">
+      <p class="safety">Stay aware of your surroundings while playing.</p>
+      <div class="links">
+      <a class="fallback" href="./cinematic.html?interaction=1">Interactive 3D fallback</a>
+      <button id="forget" hidden>Clear preference</button>
+      </div>
+      <details id="review" hidden>
         <summary>Review tools</summary>
         <label for="cache-pass">Test run</label>
         <select id="cache-pass">
@@ -36,6 +77,8 @@
           <option value="warm">Warm cache</option>
         </select>
         <button id="copy-metrics" type="button">Copy diagnostics</button>
+        <button id="export-metrics" type="button">Export JSON</button>
+        <button id="clear-metrics" type="button">Clear diagnostics</button>
         <output id="copy-status" role="status"></output>
         <pre id="metrics"></pre>
         <nav aria-label="Review and fallback">
@@ -46,6 +89,7 @@
         </nav>
       </details>
     </section>
-  </main>
+  </main>
+  </div>
 </body>
 </html>

@@ -1,0 +1,1 @@
+var e=window.zealStartup,t=document.querySelector(`meta[name="zeal-build"]`)?.content??`development`;function n(e){return e instanceof Error?`${e.name}: ${e.message}`:String(e)}async function r(e,t,n){let r=0;try{return await Promise.race([e,new Promise((e,i)=>{r=window.setTimeout(()=>i(Error(`${t} timed out.`)),n)})])}finally{window.clearTimeout(r)}}export{r as i,n,e as r,t};
