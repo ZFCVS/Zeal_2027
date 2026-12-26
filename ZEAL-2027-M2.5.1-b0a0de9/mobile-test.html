@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08121e">
+  <title>ZEAL 2027 · Mobile diagnostics</title>
+  <link rel="stylesheet" href="./review-ui.css">
+  <script type="module" crossorigin src="./assets/mobileTest-CDA_Ynrk.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
+  <link rel="modulepreload" crossorigin href="./assets/graphics-BstM3-ct.js">
+  <link rel="modulepreload" crossorigin href="./assets/audio-BRv-zm6n.js">
+  <meta name="zeal-build" content="M2.5.1 2026-12-26T16:53:29.818Z">
+</head>
+<body>
+  <main class="review">
+    <h1>Mobile diagnostics</h1>
+    <p>Run the small graphics test before opening the cinematic. Results stay on this device unless you share them.</p>
+    <noscript><p>JavaScript is disabled. The HTML page loaded successfully.</p></noscript>
+    <div class="review-actions">
+      <button id="run-graphics" type="button">Run graphics test</button>
+      <button id="test-audio" type="button">Test audio access</button>
+      <button id="copy-results" type="button">Copy Diagnostics</button>
+    </div>
+    <p id="diagnostics-status" role="status">HTML loaded. Waiting for the diagnostic script.</p>
+    <canvas id="graphics-test" width="320" height="180" aria-label="Lightweight WebGL test" hidden></canvas>
+    <dl id="diagnostics-data"><dt>HTML</dt><dd>Loaded</dd><dt>JavaScript</dt><dd>Waiting</dd></dl>
+    <textarea id="diagnostics-copy" rows="8" readonly hidden aria-label="Diagnostic results to copy"></textarea>
+    <nav class="review-actions" aria-label="Experience links">
+      <a href="./cinematic.html?interaction=1&amp;quality=lite&amp;inspect=1&amp;metrics=1">Open cinematic in Lite</a>
+      <a href="./cinematic.html?interaction=1&amp;review=1&amp;quality=lite&amp;metrics=1">Inspect a vehicle in Lite</a>
+      <a href="./lite.html">Open still-image experience</a>
+      <a href="./ar-test.html?inspect=1">AR capability check</a>
+    </nav>
+  </main>
+  <script>
+    (function () {
+      var status = document.getElementById('diagnostics-status');
+      function moduleFailed() {
+        if (status.getAttribute('data-ready') !== 'true') status.textContent = 'HTML loaded. The diagnostic JavaScript could not start. Retry this page or open the still-image experience.';
+      }
+      window.addEventListener('error', function (event) { if (event.target && event.target.tagName === 'SCRIPT') moduleFailed(); }, true);
+      setTimeout(moduleFailed, 15000);
+    }());
+  </script>
+</body>
+</html>

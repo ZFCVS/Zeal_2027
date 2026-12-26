@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08121e">
+  <title>ZEAL 2027 · Lightweight experience</title>
+  <link rel="stylesheet" href="./review-ui.css">
+  <meta name="zeal-build" content="M2.5.1 2026-12-26T16:53:29.818Z">
+</head>
+<body>
+  <main class="review">
+    <h1>ZEAL 2027</h1>
+    <p>Lightweight experience with still vehicle views.</p>
+    <details open>
+      <summary>Wake the key</summary>
+      <p>The key settles and begins to glow.</p>
+      <details>
+        <summary>Open the portal</summary>
+        <p>Choose a vehicle to see it after arrival.</p>
+        <nav class="review-actions" aria-label="Vehicle selection">
+          <a href="./lite-stills/truck.png" data-still="Truck">Truck</a>
+          <a href="./lite-stills/bus.png" data-still="Bus">Bus</a>
+        </nav>
+        <figure id="lite-vehicle" hidden>
+          <img alt="">
+          <figcaption></figcaption>
+        </figure>
+      </details>
+    </details>
+    <nav class="review-actions" aria-label="3D options">
+      <a href="./cinematic.html?interaction=1&amp;quality=lite">Try interactive Lite 3D</a>
+      <a href="./mobile-test.html">Mobile diagnostics</a>
+    </nav>
+  </main>
+  <script src="./lite-stills.js"></script>
+</body>
+</html>
