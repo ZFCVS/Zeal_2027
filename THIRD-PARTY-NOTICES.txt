@@ -47,3 +47,4 @@ SOFTWARE.
 
 
 GSAP: https://gsap.com/standard-license/
+QUAR: vendor/quar/LICENSE
