@@ -1,5 +1,3 @@
-# ZEAL 2027 · RC3 review
+# ZEAL AR V3 review
 
-RC3 adds a faster rolling start, a city boulevard for 3D, wind and suspension cues in both driving modes, a longer run-up to the leap, a portal theme reveal and an A5 export with the campaign artwork and launch QR.
-
-Use the [review guide](README.md) to choose a launch mode. Desktop testing uses generated camera frames. Physical anchoring, tracking recovery, sustained performance and final media need separate approval. GitHub Actions checks the release files and publishes the verified subset to Pages.
+The guided scan checks separated hits on a mapped surface. Camera-free ZEAL 3D has a separate deployment. Both AR vehicle paths passed a generated-camera Chrome journey. The tiled-floor reference replay still failed to return a plane. Live smartphone, accessibility and authorized audio review remain open.

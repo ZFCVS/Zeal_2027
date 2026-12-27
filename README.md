@@ -1,17 +1,9 @@
-# ZEAL 2027 · RC3 review
+# ZEAL AR · V3 review
 
-[Start in AR](https://zfcvs.github.io/Zeal_2027/) · [Start the camera-free 3D demonstration](https://zfcvs.github.io/Zeal_2027/?demo=1) · [AR diagnostics](https://zfcvs.github.io/Zeal_2027/?review=1&tracking=1)
+[Start ZEAL AR](https://zfcvs.github.io/Zeal_2027/) · [AR diagnostics](https://zfcvs.github.io/Zeal_2027/?review=1&tracking=1) · [Camera-free ZEAL 3D](https://zfcvs.github.io/Zeal_2027_3D/)
 
-## For a presentation
+Allow rear camera access and aim at a clear, well-lit, textured horizontal surface. Translate the phone slowly sideways, keeping features in view. If the surface cannot be mapped, use guided retry or explicitly choose 3D. Blank or reflective floors may never map. Physical AR acceptance remains pending.
 
-Choose the 3D demonstration for a predictable opening. Tap **Start 3D demo**, tap the floating key and choose the truck or bus. Explore the vehicle or choose **Start Challenge**. Steer with the arrows, avoid traffic and collect Z, E, A and L in order. Brake to control speed. When prompted, hold the accelerator through takeoff. After the finale, enter a goal and save your card locally.
+Tap the floating key and choose a truck or bus. Explore the vehicle or start driving immediately. AR tabletop maintains the physical view until the destination transition. Select the view switch before starting if you prefer virtual chase. Remain stationary during driving. Steer around traffic and collect Z, E, A and L after the announcement. Hold the accelerator for the launch. Save your personalized card locally.
 
-## For a spatial trial
-
-Open the AR link directly in your mobile browser. Allow camera access. Aim at a well-lit surface with varied detail. Move slowly sideways while keeping the surface in view. Follow the guidance. If a stable patch cannot be located, retry or choose the labelled virtual 3D experience. A blank or glossy floor may never map. Stay in a clear space and remain stationary while driving.
-
-In exploration, swipe to turn and pinch to resize. Virtual chase uses a moving camera. AR tabletop keeps the tracked view where supported. Your phone and browser determine fullscreen and tracking availability. Exit to release the camera. Use [camera diagnostics](https://zfcvs.github.io/Zeal_2027/camera-test.html) to check permissions separately.
-
-## Review status
-
-This is a review build. Phone acceptance is pending. The greeting is a timed text preview. Engine and wind effects are procedural. The export uses approved campaign artwork and stores your goal only in the downloaded image. No sign-in is required. The app processes camera frames locally. Only release files listed in the verified deployment manifest are packaged for Pages.
+Camera frames and personal goals stay on your device. Speech uses available local voices for review. The greeting is a subtitle preview. Exit to release the camera. [Camera diagnostic](https://zfcvs.github.io/Zeal_2027/camera-test.html)
