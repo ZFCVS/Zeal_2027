@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000828">
   <title>ZEAL 2027</title>
-  <script type="module" crossorigin src="./assets/ar-DMQXmeUB.js"></script>
+  <script type="module" crossorigin src="./assets/ar-XfseGafC.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
   <link rel="modulepreload" crossorigin href="./assets/bridge-D95kx55S.js">
   <link rel="modulepreload" crossorigin href="./assets/audio-C2TQMbU-.js">
   <link rel="modulepreload" crossorigin href="./assets/camera-BlNxExBr.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
-  <link rel="stylesheet" crossorigin href="./assets/ar-BVep721H.css">
-  <meta name="zeal-build" content="M2.6B.2 2026-12-27T03:17:37.095Z">
+  <link rel="stylesheet" crossorigin href="./assets/ar-DjOkllJW.css">
+  <meta name="zeal-build" content="M2.6B.2.1 2026-12-27T11:26:38.282Z">
 </head>
 <body>
   <div id="ar-display">
@@ -42,6 +42,7 @@
           </div>
         </div>
       </div>
+      <output id="scan-blocker" hidden></output>
       <p id="status" role="status"></p>
       <div id="preferences">
         <label for="language">Preferred gameplay language <span>— optional</span></label>
@@ -64,6 +65,8 @@
         </div>
         <div id="arrival" hidden>
           <button id="explore">Explore Vehicle</button>
+          <button id="guide" hidden>Show tips</button>
+          <button id="close-doors" hidden>Close doors</button>
           <button id="challenge" disabled>Start Challenge <small>In development</small></button>
         </div>
       </div>
@@ -72,6 +75,8 @@
         <button id="change-language" aria-controls="preferences" aria-expanded="false" hidden>Language</button>
         <button id="place" hidden>Continue here</button>
         <button id="reset-placement" hidden aria-label="Reset size and angle">Reset</button>
+        <button id="retry-scan" hidden>Retry AR</button>
+        <a id="scan-3d" href="./cinematic.html?interaction=1" hidden>Use immersive 3D</a>
         <button id="rescan" hidden>Rescan</button>
         <button id="motion" hidden>Motion assist</button>
         <button id="stop" hidden>Exit AR</button>
@@ -89,7 +94,7 @@
           <option value="cold">Cold cache</option>
           <option value="warm">Warm cache</option>
         </select>
-        <button id="copy-metrics" type="button">Copy diagnostics</button>
+        <button id="copy-metrics" type="button">Copy Diagnostics</button>
         <button id="export-metrics" type="button">Export JSON</button>
         <button id="clear-metrics" type="button">Clear diagnostics</button>
         <output id="copy-status" role="status"></output>
