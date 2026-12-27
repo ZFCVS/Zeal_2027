@@ -1,4 +1,4 @@
-# ZEAL 2027 · RC2 review
+# ZEAL 2027 · RC3 review
 
 [Start in AR](https://zfcvs.github.io/Zeal_2027/) · [Start the camera-free 3D demonstration](https://zfcvs.github.io/Zeal_2027/?demo=1) · [AR diagnostics](https://zfcvs.github.io/Zeal_2027/?review=1&tracking=1)
 
@@ -14,4 +14,4 @@ In exploration, swipe to turn and pinch to resize. Virtual chase uses a moving c
 
 ## Review status
 
-This is a review build. Phone acceptance is pending. The greeting is a timed text preview. Audio effects and card artwork are provisional. No sign-in is required. The app processes camera frames locally. Only release files listed in the verified deployment manifest are packaged for Pages.
+This is a review build. Phone acceptance is pending. The greeting is a timed text preview. Engine and wind effects are procedural. The export uses approved campaign artwork and stores your goal only in the downloaded image. No sign-in is required. The app processes camera frames locally. Only release files listed in the verified deployment manifest are packaged for Pages.
