@@ -5,19 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08152a">
   <title>ZEAL AR spatial tracking review</title>
-  <script type="module" crossorigin src="./assets/spatialReview-CbFEGSpo.js"></script>
+  <script type="module" crossorigin src="./assets/spatialReview-DpwP-ts6.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
-  <link rel="stylesheet" crossorigin href="./assets/spatialReview-FaJ686EH.css">
-  <meta name="zeal-build" content="ZEAL-AR-V4 2026-12-28T01:55:29.407Z">
+  <link rel="stylesheet" crossorigin href="./assets/spatialReview-CudgZVVi.css">
+  <meta name="zeal-build" content="ZEAL-AR-V4 2026-12-28T02:18:33.003Z">
 </head>
 <body>
   <main id="review">
     <section id="intro">
       <h1>ZEAL AR tracking review</h1>
-      <p>Test automatic placement with a 25 cm cube. Sweep slowly towards the floor or table, then move sideways, look away and return.</p>
+      <p>Test automatic cube placement. Sweep slowly towards a floor or table edge, then move sideways, look away and return.</p>
+      <p>Use browser tracking if your phone cannot start native AR. Browser tracking may report relative scale.</p>
       <p id="capability" role="status">Checking immersive AR support…</p>
       <button id="start" disabled>Start spatial test</button>
+      <button id="start-browser">Test browser tracking</button>
       <a href="./camera-test.html">Test rear camera access</a>
       <a id="continue" href="https://zfcvs.github.io/Zeal_2027_3D/">Continue with ZEAL 3D</a>
       <p>Camera and tracking data stay on this device.</p>
@@ -26,6 +28,8 @@
       <output id="guidance" role="status">Starting immersive AR…</output>
       <button id="exit">Exit test</button>
     </section>
+    <video id="browser-feed" playsinline muted hidden></video>
+    <div id="browser-scene" hidden></div>
     <details id="report" hidden>
       <summary>Tracking measurements</summary>
       <textarea id="metrics" aria-label="Tracking measurements" readonly rows="15"></textarea>

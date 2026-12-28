@@ -1,0 +1,1 @@
+var e;function t(){return e??=n().catch(t=>{throw e=void 0,t})}async function n(){let e=await import(new URL(`vendor/quar/quar_engine.js`,new URL(`./`,document.baseURI)).href);return await e.default(),e.Tracker6DoFHandle}export{t};
