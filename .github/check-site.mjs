@@ -9,7 +9,16 @@ const { files, build } = JSON.parse(readFileSync(manifest,'utf8'));
 const game=build.startsWith('ZEAL-3D-V4 ');
 const entries = Object.entries(files);
 if(game)for(const [path] of entries)assert.ok(!path.startsWith('vendor/')&&(!path.endsWith('.html')||path==='index.html'),path);
-const allowed = /^(?:\.nojekyll|THIRD-PARTY-NOTICES\.txt|(?:index|ar-test|camera-test|cinematic|connectivity|mobile-test|studio|lite|spatial-review)\.html|mobile-probe\.glb|(?:startup|review-ui)\.css|(?:lite-stills|startup-watch)\.js|assets\/[\w-]+-[\w-]{8}\.(?:js|css|woff2|png)|lite-stills\/(?:truck|bus)\.png|vehicles\/(?:interaction\/|cockpits\/|interiors\/)?zeal-[\w-]+\.glb|vendor\/quar\/(?:LICENSE|quar_engine\.js|quar_engine_bg\.wasm))$/;
+const allowed = /^(?:\.nojekyll|THIRD-PARTY-NOTICES\.txt|(?:index|ar-test|camera-test|cinematic|connectivity|mobile-test|studio|lite|spatial-review|spatial-xr8)\.html|mobile-probe\.glb|(?:startup|review-ui)\.css|(?:lite-stills|startup-watch)\.js|assets\/[\w-]+-[\w-]{8}\.(?:js|css|woff2|png)|lite-stills\/(?:truck|bus)\.png|vehicles\/(?:interaction\/|cockpits\/|interiors\/)?zeal-[\w-]+\.glb|vendor\/quar\/(?:LICENSE|quar_engine\.js|quar_engine_bg\.wasm)|vendor\/xr8\/(?:LICENSE|xr\.js|xr-slam\.js))$/;
+const xr8 = {
+  'vendor/xr8/LICENSE':'ed166ff1e5002cd7557f2c595a2398b092e76481070e6bc3b253e51517f3ae61',
+  'vendor/xr8/xr.js':'b3973936862f4cb77ae32d24f253d8a0e8b1de4fa2a0cf688833742889ee829d',
+  'vendor/xr8/xr-slam.js':'398f675c920892afd4521d5196df2b6b8a1b8a90b6a5c749cf5ad1a6e0a85270',
+};
+if (files['spatial-xr8.html'] || Object.keys(files).some(file=>file.startsWith('vendor/xr8/'))){
+  assert.ok(files['spatial-xr8.html']);
+  for(const [file,digest] of Object.entries(xr8))assert.equal(files[file],digest,file);
+}
 assert.ok(!lstatSync(source).isSymbolicLink());
 const runtime = new Map();
 for (const [file,digest] of entries) {
@@ -41,6 +50,8 @@ for(const key of ['assets/zf-white-', 'assets/ZFPrometo_W_Lt-', 'assets/ZFPromet
 }
 for(const [file,bytes] of runtime){
   if(!/\.(html|js|css)$/.test(file))continue;
+  // These unmodified third-party files are checked against the publisher archive hashes.
+  if(Object.hasOwn(xr8,file))continue;
   const text=bytes.toString('utf8');
   assert.doesNotMatch(text,/sourceMappingURL=|-----BEGIN [A-Z ]*PRIVATE KEY-----|github_pat_|ghp_[A-Za-z0-9]{30,}|[A-Z]:[\\/]Users[\\/]/i);
   if(game&&file.endsWith('.js'))assert.doesNotMatch(text,/getUserMedia\s*\(|\.requestSession\s*\(/);

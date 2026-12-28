@@ -1,0 +1,29 @@
+import{Bt as e,La as b,O,St as r,U as i,Xt as a,ar as o,ct as v,ea as c,jr as l,kr as u,mr as d,qt as _,sn as p,ta as m,wr as h}from"./three-core-BYoksY3U.js";import{n}from"./boulevard-DdRVEolv.js";import{f,s}from"./viewport-BX6EV7pD.js";import{n as y}from"./three-renderer-B3edEonq.js";import{t}from"./opening-D3rqZXY1.js";var x=class{root=new _;opening;base=.82;constructor(x,S){let C=new c,w=new u(46,1,.01,300),T=new y({antialias:!0});T.toneMapping=4,T.localClippingEnabled=!0,C.background=new i(730182),C.fog=new e(0xc1d7ea,.023);let E=new r(0xfff6e5,2.25);E.position.set(-3,6,4);let D=s(T,64);C.environment=D.texture;let g=function(){let e=new _,r=n();r.rotation.y=Math.PI,e.add(r);let a=new o(new l(210,210).rotateX(-Math.PI/2),new m({vertexShader:`varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,fragmentShader:`varying vec3 p;
+      float line(float d,float w){return 1.-smoothstep(w,w+max(.001,fwidth(d)),abs(d));}
+      void main(){
+        float r=length(p.xz);
+        float grain=fract(52.982*fract(dot(floor(p.xz*154.),vec2(.06711,.00583))));
+        vec3 c=mix(vec3(.102,.145,.202),vec3(.29,.41,.52),smoothstep(2.,16.,r));
+        c*=.97+.06*grain;
+        vec2 tile=abs(fract(p.xz/2.+.5)-.5);
+        c*=1.-.31*line(min(tile.x,tile.y),.0009);
+        c*=1.-.46*smoothstep(4.,6.,r)*(1.-smoothstep(6.,8.,r));
+        c+=vec3(.13,.55,.85)*(line(r-5.4,.024)+.58*line(r-5.55,.01)+line(r-9.,.04));
+        float bounce=pow(max(0.,cos(atan(p.x,p.z)*24.)),14.);
+        c+=vec3(.14,.28,.38)*bounce*smoothstep(2.,14.,r);
+        c+=vec3(.22,.33,.45)*exp(-.15*abs(p.x*3.)-.18*abs(p.z+5.));
+        c=mix(c,vec3(.72,.85,1.),smoothstep(14.,58.,r));
+        gl_FragColor=vec4(c,1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`}));a.position.y=-.014,e.add(a);let c=new d({color:0xb6c7d8,metalness:.73,roughness:.27}),u=new d({emissive:8840959,emissiveIntensity:2.1}),f=new h,s=new p(new O(.28,11,1.1),c,24),y=new p(new O(.052,10,.06),u,24),t=new p(new O,new d({metalness:.47,roughness:.29}),56);t.material.onBeforeCompile=e=>{e.vertexShader=`varying vec3 facade;
+`+e.vertexShader.replace(`#include <begin_vertex>`,`#include <begin_vertex>
+facade=(instanceMatrix*vec4(position,1.)).xyz;`),e.fragmentShader=`varying vec3 facade;
+`+e.fragmentShader.replace(`#include <color_fragment>`,`
+      #include <color_fragment>
+      vec2 uvCell=vec2(facade.x+facade.z,.77*facade.y);
+      float mullion=step(.92,fract(uvCell.x))+step(.87,fract(uvCell.y));
+      float light=step(.945,fract(dot(floor(uvCell),vec2(.7367,.3183))));
+      diffuseColor.rgb*=.54+.18*sin(floor(uvCell.x)*.68);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.82,.72,.48),light*.72);
+      diffuseColor.rgb*=1.-min(1.,mullion)*.72;`)};for(let e=0;e<56;e++){let b=e*Math.PI/28,O=9+17*Math.sin(e*8.86)**2;f.position.set(39*Math.sin(b),O/2,39*Math.cos(b)),f.rotation.set(0,b,0),f.scale.set(3.7,O,6),f.updateMatrix(),t.setMatrixAt(e,f.matrix),t.setColorAt(e,new i(e%3?9812182:5797268))}f.scale.setScalar(1);for(let e=0;e<24;e++){let b=e*Math.PI/12;f.position.set(16*Math.sin(b),5,16*Math.cos(b)),f.rotation.set(-.19,b,.12,`YXZ`),f.updateMatrix(),s.setMatrixAt(e,f.matrix),f.translateZ(-.58),f.updateMatrix(),y.setMatrixAt(e,f.matrix)}e.add(t,s,y);let x=new o(new v(16,18,10,80,1,!0),new d({color:3371402,roughness:.18,metalness:.4,side:2,transparent:!0,depthWrite:!1,opacity:.38}));x.position.y=5,e.add(x);for(let[O,r,i]of[[15,10,.72],[14.35,9.7,.08],[16.9,.32,.22],[16.6,.58,.065],[12,10.5,.12]]){let a=new o(new b(O,i,8,96),i<.15?u:c);a.rotation.x=Math.PI/2,a.position.y=r,e.add(a)}return e}();C.add(g),C.add(E,this.root,new a(0xddecff,0x9aaedc,1.6)),document.querySelector(`#feed`).after(T.domElement);let k=new URLSearchParams(location.search).get(`quality`)?.toLowerCase(),A=k===`lite`?.64:k===`balanced`?.82:1,j=()=>{let{width:e,height:b}=T.domElement.getBoundingClientRect();w.aspect=e/Math.max(1,b),w.fov=w.aspect<1?58:43,w.position.set(0,3.1,Math.max(6,4/w.aspect)),w.lookAt(0,1,0),w.updateProjectionMatrix(),w.updateMatrixWorld(),T.setPixelRatio(A*Math.min(devicePixelRatio,1.75,Math.sqrt(16e5/(e*b)))),T.setSize(e,b,!1)};j(),this.resetPlacement();let M=this.opening=new t(this.root,w,C,T,matchMedia(`(prefers-reduced-motion: reduce)`));M.stage.place({virtual:!0,radius:10,area:310,points:64,floor:!1,metric:!1}),M.pause(!1);let N=performance.now(),P=0,F=!1,I=matchMedia(`(prefers-reduced-motion: reduce)`);window.addEventListener(`resize`,j,{signal:x}),x.addEventListener(`abort`,()=>{T.setAnimationLoop(null),M.dispose(),f([g]),D.dispose(),T.dispose(),T.forceContextLoss(),T.domElement.remove()},{once:!0}),T.setAnimationLoop(e=>{try{M.frame(e,A<.75?48:A<1?96:185);let b=M.stage.presentation;if(w.position.z=Math.max(6,4/w.aspect)-.72*b,w.position.x=I.matches?0:-.67*Math.sin(b*Math.PI),w.lookAt(0,1+1.37*b,-4*b),w.updateMatrixWorld(),M.render(T),!F&&M.phase===`VEHICLE_READY`&&(F=!0,S.state(`placed`)),P++,e-N>=1e3){let b=P*1e3/(e-N);b<26&&A>.66&&(A=Math.max(.64,A*.82),j()),S.metrics(`Virtual 3D · `+M.state+` · `+b.toFixed(1)+` FPS · `+M.transitions),P=0,N=e}}catch(e){S.error(e)}})}inspect(){return{...this.opening.player.inspect(),drive:this.opening.driveState,experience:this.opening.state,virtual:!0,located:!1}}rotate(e){this.opening.driving||(this.root.rotation.y+=e,this.opening.gesture(`swipe`))}resizeVehicle(e){this.opening.driving||(this.root.scale.setScalar(Math.max(.32,Math.min(3,this.root.scale.x*e))),this.opening.gesture(`pinch`))}resetPlacement(){this.root.rotation.y=this.base,this.root.scale.setScalar(1)}queuePlacement(){return!1}reanchor(){}pauseScan(){}resumeScan(){}};export{x as VirtualStage};

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <title>ZEAL AR browser provider comparison</title>
+  <script type="module" crossorigin src="./assets/spatialXr8-Dq_k1qWn.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-core-BYoksY3U.js">
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-renderer-B3edEonq.js">
+  <link rel="stylesheet" crossorigin href="./assets/styles-CudgZVVi.css">
+  <meta name="zeal-build" content="ZEAL-AR-V4 2026-12-28T02:26:15.255Z">
+</head>
+<body>
+  <main>
+    <section id="intro">
+      <h1>ZEAL AR browser comparison</h1>
+      <p>Try automatic cube placement using the self-hosted 8th Wall engine. Aim down and move gently sideways across a floor or table edge.</p>
+      <p id="capability" role="status">Loading the local world-tracking module…</p>
+      <button id="start" disabled>Start 8th Wall test</button>
+      <a href="./spatial-review.html">Compare with the QUAR browser test</a>
+      <small>XR Engine by Niantic Spatial, Inc. Copyright © 2026 Niantic Spatial, Inc. All rights reserved. The software is provided as is under the XR Engine License Agreement and its disclaimer of warranties.</small>
+      <a href="./vendor/xr8/LICENSE">XR Engine License Agreement</a>
+    </section>
+    <section id="during" hidden>
+      <output id="guidance" role="status"></output>
+      <button id="exit">Exit test</button>
+    </section>
+    <canvas id="browser-scene" hidden></canvas>
+    <details id="report" hidden>
+      <summary>Tracking measurements</summary>
+      <textarea id="metrics" aria-label="Tracking measurements" readonly rows="14"></textarea>
+      <button id="copy">Copy measurements</button>
+      <span id="copy-status" role="status"></span>
+    </details>
+  </main>
+</body>
+</html>
